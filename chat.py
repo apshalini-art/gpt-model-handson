@@ -20,7 +20,7 @@ def main() -> None:
         if not text:
             continue
         messages.append({"role": "user", "content": text})
-        print("GPT: ", end="", flush=True)
+        print("ChatGPT: ", end="", flush=True)
         try:
             response = client.chat.completions.create(
                 model=model, messages=[system, *messages[-9:]], max_completion_tokens=1000)
