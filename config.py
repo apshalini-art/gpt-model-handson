@@ -1,4 +1,4 @@
-"""Shared connection to the self-hosted Qwen server. Import this from your app."""
+"""OpenAI settings for the terminal demo."""
 import os
 import sys
 from pathlib import Path
@@ -16,14 +16,12 @@ def setting(name: str) -> str:
     return value
 
 
-def base_url() -> str:
-    """API address without a trailing slash. /chat/completions is added to this."""
-    return setting("QWEN_BASE_URL").rstrip("/")
+BASE_URL = "https://api.openai.com/v1"
 
 
 def client() -> OpenAI:
-    return OpenAI(base_url=base_url(), api_key=setting("QWEN_API_KEY"))
+    return OpenAI(base_url=BASE_URL, api_key=setting("OPENAI_API_KEY"))
 
 
 def model() -> str:
-    return setting("QWEN_MODEL")
+    return os.getenv("OPENAI_MODEL", "").strip() or "gpt-5.4-mini"

@@ -1,7 +1,7 @@
 [project]
 name = "ai-course-demo"
 version = "0.1.0"
-description = "Demo app on a self-hosted Qwen model"
+description = "Terminal chat demo using the OpenAI API"
 requires-python = ">=3.10"
 dependencies = [
     "httpx>=0.27",
